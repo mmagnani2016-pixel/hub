@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.2.0';
+  var VERSION = '0.2.1';
   var SVC = 'http://127.0.0.1:8098';
   var DEMO = /demo/.test(location.search);
   var PLACE = { name: 'Recoleta', lat: -34.5875, lon: -58.3974, tz: 'America/Argentina/Buenos_Aires' };
@@ -428,7 +428,8 @@
   function introKey(k) {
     if (k === KEY.LEFT) introStep(-1);
     else if (k === KEY.RIGHT) introStep(1);
-    else if (k === KEY.DOWN || k === KEY.BACK || k === KEY.ESC || k === KEY.BKSP) leaveIntro();
+    else if (k === KEY.DOWN) leaveIntro();
+    else if (k === KEY.BACK || k === KEY.ESC || k === KEY.BKSP) askExit();
     else if (k === KEY.UP) sound('bump');
     else if (k === KEY.OK) {
       var s = slides()[state.introIdx];
@@ -470,8 +471,9 @@
     }
     else if (k === KEY.OK) activate(app(), tiles[state.row][state.col]);
     else if (k === KEY.BACK || k === KEY.ESC || k === KEY.BKSP) {
-      if (state.row === 1) { focus(0, 0); sound('back'); }
-      else if (state.col !== 0) { focus(0, 0); sound('back'); }
+      if (state.row === 1) { focus(0, Math.min(state.col, ROWS[0].length - 1), false, 'D'); sound('back'); }
+      else if (slides().length) { enterIntro(app()); sound('back'); }
+      else askExit();
     }
   });
 
@@ -479,6 +481,20 @@
     if (e.keyCode !== 13 || state.zone !== 'rows' || state.sheet) return;
     var t = tiles[state.row][state.col]; if (t) t.classList.remove('press');
   });
+
+  // ATRÁS desde el inicio: la primera vez avisa, la segunda vuelve a TizenBrew (y de ahí, otra vez ATRÁS sale a la tele)
+  var exitArmed = 0;
+  function askExit() {
+    if (Date.now() - exitArmed < 2500) { exitArmed = 0; return leaveHub(); }
+    exitArmed = Date.now();
+    sound('back');
+    toast('Apretá ATRÁS otra vez para salir del Hub.');
+  }
+  function leaveHub() {
+    if (history.length > 1) { history.back(); return; }
+    try { tizen.application.getCurrentApplication().exit(); return; } catch (e) {}
+    location.href = 'http://127.0.0.1:8081/';
+  }
 
   // ---------------------------------------------------------------- abrir cosas
 

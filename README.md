@@ -14,7 +14,7 @@ Pantalla de inicio para la Samsung TU7000 (Tizen 5.5), con estética tipo Apple 
 ## Instalar en la tele
 
 1. Subí esta carpeta a un repositorio **público** de GitHub, por ejemplo `mmagnani2016-pixel/hub`, y creá un tag (por ejemplo `v0.2.0`).
-2. En TizenBrew: **Module Manager → Add module** y escribí `gh/mmagnani2016-pixel/hub@v0.2.0`.
+2. En TizenBrew: **Module Manager → Add module** y escribí `gh/mmagnani2016-pixel/hub@v0.2.1`.
 3. En los ajustes de TizenBrew, elegí **Hub** como módulo de **Autolaunch**.
 4. En la barra de apps de Samsung, mové TizenBrew al primer lugar.
 
