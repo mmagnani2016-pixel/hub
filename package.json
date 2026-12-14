@@ -1,0 +1,15 @@
+{
+  "name": "hub",
+  "appName": "Hub",
+  "version": "0.1.0",
+  "description": "Home screen estilo Apple TV para Samsung Tizen. Top shelf con lo que estás viendo, íconos con parallax y clima de Recoleta.",
+  "packageType": "app",
+  "appPath": "app/index.html",
+  "serviceFile": "service/service.js",
+  "keys": [
+    "ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue",
+    "MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop",
+    "MediaFastForward", "MediaRewind", "MediaTrackNext", "MediaTrackPrevious"
+  ],
+  "license": "MIT"
+}
