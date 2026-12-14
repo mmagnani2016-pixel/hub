@@ -14,6 +14,7 @@
 // aprendieron de kingstonbenjamin/tizen-tvhome (MIT), que a su vez lo tomó de AeroTizen (MIT).
 
 var http = require('http');
+var fs = require('fs');
 var urlMod = require('url');
 
 var PORT = 8098;
@@ -111,6 +112,28 @@ function launch(key, cb) {
     });
   }
   rest();
+}
+
+// Ícono original de la app, tal como viene instalado en la tele
+var iconCache = {};
+function icon(key, cb) {
+  if (!APPS[key]) return cb(new Error('app desconocida'));
+  if (iconCache[key]) return cb(null, iconCache[key]);
+  if (!hasTizen()) return cb(new Error('sin API Tizen'));
+  loadTizenIds(function () {
+    var ids = tizenCandidates(key), path = '';
+    for (var i = 0; i < ids.length && !path; i++) {
+      try { var info = tizen.application.getAppInfo(ids[i]); if (info && info.iconPath) path = String(info.iconPath); } catch (e) {}
+    }
+    if (!path) return cb(new Error('sin ícono'));
+    path = path.replace(/^file:\/\//, '');
+    fs.readFile(path, function (err, buf) {
+      if (err || !buf || buf.length > MAX) return cb(err || new Error('ícono ilegible'));
+      var type = /\.jpe?g$/i.test(path) ? 'image/jpeg' : /\.webp$/i.test(path) ? 'image/webp' : 'image/png';
+      iconCache[key] = { type: type, buf: buf };
+      cb(null, iconCache[key]);
+    });
+  });
 }
 
 // --------------------------------------------------------------- seguir viendo
@@ -254,9 +277,18 @@ http.createServer(function (req, res) {
 
   if (req.method === 'OPTIONS') return send(204, {});
   if (origin && !okOrigin) return send(403, { ok: false, error: 'origen no permitido' });
+  var u = urlMod.parse(req.url, true), p = u.pathname, q = u.query;
+  if (p === '/icon') {
+    return icon(String(q.app || ''), function (err, ic) {
+      if (err) return send(404, { ok: false, error: String(err.message || err) });
+      var h = { 'Content-Type': ic.type, 'Cache-Control': 'max-age=86400' };
+      if (okOrigin) h['Access-Control-Allow-Origin'] = origin;
+      res.writeHead(200, h);
+      res.end(ic.buf);
+    });
+  }
   if (!req.headers['x-hub']) return send(403, { ok: false, error: 'falta X-Hub' });
 
-  var u = urlMod.parse(req.url, true), p = u.pathname, q = u.query;
   try {
     if (p === '/ping') return reply(null, { tizen: !!hasTizen(), node: process.version, error: lastError });
     if (p === '/launch') return launch(String(q.app || ''), reply);

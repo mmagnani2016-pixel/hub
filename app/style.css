@@ -123,10 +123,27 @@ body {
 #mark .nm { font-size: 96px; font-weight: 760; letter-spacing: -.035em; line-height: 1; }
 #title.hidden { display: none; }
 #title.long { font-size: 70px; letter-spacing: -.03em; line-height: 1.02; }
-#sub { margin: 20px 0 0; font-size: 27px; font-weight: 450; color: var(--white-70); max-width: 900px; line-height: 1.35; }
-#progress { margin-top: 26px; width: 300px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; display: none; }
+#kicker .kg svg { display: block; width: auto; height: 26px; }
+#kicker .ks { display: inline-block; width: 1.5px; height: 20px; background: rgba(255, 255, 255, .35); margin: 0 16px; }
+#title { font-weight: 720; letter-spacing: -.032em; }
+#meta { display: flex; margin-top: 22px; }
+#meta:empty { display: none; }
+.pill {
+  display: inline-block; padding: 5px 13px; margin-right: 10px; border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .08);
+  font-size: 18px; font-weight: 650; letter-spacing: .02em; color: rgba(255, 255, 255, .9);
+}
+#sub {
+  margin: 18px 0 0; font-size: 27px; font-weight: 420; color: rgba(255, 255, 255, .78); max-width: 860px; line-height: 1.38;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, .35);
+}
+#sub:empty { display: none; }
+#progress { margin-top: 26px; display: none; align-items: center; }
+#progress.on { display: flex; }
+#progress .bar { width: 360px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; }
 #progress i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; transition: width .8s var(--out); }
-#progress.on { display: block; }
+#progress span { margin-left: 18px; font-size: 19px; font-weight: 600; color: rgba(255, 255, 255, .7); }
 
 #hint { position: absolute; left: 0; bottom: -46px; font-size: 18px; font-weight: 500; color: var(--white-50); opacity: 0; transition: opacity .4s var(--soft); white-space: nowrap; }
 #hint.on { opacity: 1; }
@@ -141,9 +158,36 @@ body {
 #dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .32); margin-left: 12px; transition: background .3s, transform .3s var(--spring); }
 #dots i.on { background: #fff; transform: scale(1.25); }
 
-/* Modo "hero": el foco está en el top shelf */
-#stage.heroFocus #heroText { transform: translateY(-8px); }
-#stage.heroFocus #rows { transform: translateY(70px); opacity: .5; }
+/* Destacados: la foto ocupa toda la pantalla y las filas bajan fuera de cuadro */
+#stage.intro #hero { transform: translateY(292px); }
+#stage.intro #rows { transform: translateY(400px); opacity: 0; transition: transform .8s var(--out), opacity .45s var(--soft); }
+#stage.intro #scrim { opacity: .82; }
+#stage.intro #title { font-size: 108px; }
+#stage.intro #title.long { font-size: 80px; }
+#stage.intro #dots { right: auto; left: 0; bottom: -112px; }
+#stage.intro #dots i { margin-left: 0; margin-right: 12px; }
+#stage.intro #hint { bottom: -54px; }
+#stage.intro .shot.on img { animation-duration: 14s; }
+#stage.slideR #heroText.out { transform: translateX(-26px); }
+#stage.slideL #heroText.out { transform: translateX(26px); }
+
+/* Inercia al llegar el foco: la tarjeta entra inclinada desde donde venías y el logo se acomoda después */
+.tile.f.inL .tilt  { animation: tiltInL .62s var(--out), tilt 9s ease-in-out .9s infinite alternate; }
+.tile.f.inR .tilt  { animation: tiltInR .62s var(--out), tilt 9s ease-in-out .9s infinite alternate; }
+.tile.f.inU .tilt  { animation: tiltInU .62s var(--out), tilt 9s ease-in-out .9s infinite alternate; }
+.tile.f.inD .tilt  { animation: tiltInD .62s var(--out), tilt 9s ease-in-out .9s infinite alternate; }
+.tile.f.inL .glyph { animation: glyphInL .7s var(--out), parallax 9s ease-in-out .9s infinite alternate; }
+.tile.f.inR .glyph { animation: glyphInR .7s var(--out), parallax 9s ease-in-out .9s infinite alternate; }
+.tile.f.inU .glyph { animation: glyphInU .7s var(--out), parallax 9s ease-in-out .9s infinite alternate; }
+.tile.f.inD .glyph { animation: glyphInD .7s var(--out), parallax 9s ease-in-out .9s infinite alternate; }
+@keyframes tiltInL { from { transform: rotateY(-9deg); } to { transform: rotateY(0); } }
+@keyframes tiltInR { from { transform: rotateY(9deg); } to { transform: rotateY(0); } }
+@keyframes tiltInU { from { transform: rotateX(8deg); } to { transform: rotateX(0); } }
+@keyframes tiltInD { from { transform: rotateX(-8deg); } to { transform: rotateX(0); } }
+@keyframes glyphInL { from { transform: translateX(-12px); } to { transform: translateX(0); } }
+@keyframes glyphInR { from { transform: translateX(12px); } to { transform: translateX(0); } }
+@keyframes glyphInU { from { transform: translateY(-9px); } to { transform: translateY(0); } }
+@keyframes glyphInD { from { transform: translateY(9px); } to { transform: translateY(0); } }
 
 /* Modo "profundo": se bajó a la segunda fila */
 #stage.deep #hero { transform: translateY(-236px); }
@@ -183,6 +227,7 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .tile .glyph svg { display: block; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3)); }
+.tile .glyph .tvicon { display: block; height: 100%; width: auto; max-width: 100%; }
 .tile .gloss {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%;
   background:
@@ -298,9 +343,39 @@ body {
 /* ---------- Modo liviano: si la TV no llega a 30 fps se apagan los efectos continuos ---------- */
 
 .lite .aurora i, .lite #saver.on #saverText { animation: none !important; }
+
+/* Salvapantallas con fotos */
+.sphoto { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; opacity: 0; transition: opacity 2.4s var(--soft); }
+.sphoto.on { opacity: 1; }
+.sphoto img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform: scale(1.04); }
+.sphoto.on.kb1 img { animation: kb1 26s linear forwards; }
+.sphoto.on.kb2 img { animation: kb2 26s linear forwards; }
+.sphoto.on.kb3 img { animation: kb3 26s linear forwards; }
+.sphoto.on.kb4 img { animation: kb4 26s linear forwards; }
+@keyframes kb1 { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-36px, -14px); } }
+@keyframes kb2 { from { transform: scale(1.16) translate(30px, 10px); } to { transform: scale(1.04) translate(0, 0); } }
+@keyframes kb3 { from { transform: scale(1.06) translate(28px, -10px); } to { transform: scale(1.15) translate(-20px, 12px); } }
+@keyframes kb4 { from { transform: scale(1.14) translate(-26px, 16px); } to { transform: scale(1.05) translate(18px, -8px); } }
+#saverShade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transition: opacity 2s var(--soft);
+  background: radial-gradient(ellipse 70% 60% at 0% 100%, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .25) 45%, rgba(0, 0, 0, 0) 75%),
+              linear-gradient(to top, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 40%); }
+#saver.photos #saverShade { opacity: 1; }
+#saver.photos #saverAurora { opacity: 0; transition: opacity 2s; }
+#saver.photos #saverText { bottom: 104px; left: 120px; }
+#saver.photos #saverTime { font-size: 150px; font-weight: 250; }
+#saver.photos #saverDate { font-size: 32px; margin-top: 14px; color: rgba(255, 255, 255, .86); }
+#saver.photos #saverWeather { font-size: 27px; color: rgba(255, 255, 255, .7); }
+#saver.photos #saverDate, #saver.photos #saverWeather { text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+#saver.photos #saverTime { text-shadow: 0 4px 40px rgba(0, 0, 0, .35); }
+#saverCaption { position: absolute; right: 120px; bottom: 112px; font-size: 26px; font-weight: 500; letter-spacing: .01em; color: rgba(255, 255, 255, .82);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(10px); transition: opacity 1.2s var(--soft), transform 1.2s var(--soft); }
+#saverCaption.on { opacity: 1; transform: none; }
+.lite .sphoto.on img { animation: none !important; }
 .lite .tile.f .tilt, .lite .tile.f .glyph { animation: none !important; }
+.lite #stage.intro .shot.on img { animation: none; }
 .lite #grain { display: none; }
 .lite .shot.on img { animation: none; transform: none; }
 
 /* Solo para capturas de revisión (?shot): sin transiciones */
 .shot-mode *, .shot-mode *:before, .shot-mode *:after { transition: none !important; }
+#saver.photos.on #saverText { animation: none; }
