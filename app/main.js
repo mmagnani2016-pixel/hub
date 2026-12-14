@@ -761,7 +761,8 @@
   // gh/usuario/repo sale de la URL con la que TizenBrew sirve el módulo
   function repo() {
     var m = /gh(?:\/|%2F)([\w.-]+)(?:\/|%2F)([\w.-]+?)(?:@|%40|\/|%2F)/i.exec(location.href);
-    return m ? { user: m[1], name: m[2] } : null;
+    if (m) return { user: m[1], name: m[2] };
+    return /127\.0\.0\.1:8081/.test(location.host) ? { user: 'mmagnani2016-pixel', name: 'hub' } : null; // en la tele, aunque la URL no lo diga
   }
 
   function getJSON(url) {
